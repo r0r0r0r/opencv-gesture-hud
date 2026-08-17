@@ -1,0 +1,198 @@
+================================================================================
+  UNDERRATED REAL-WORLD PROBLEMS YOU CAN SOLVE WITH A WEBCAM + OPENCV
+  Scraped & curated from Reddit, dev forums, startup communities
+================================================================================
+
+
+─────────────────────────────────────────────────
+CATEGORY 1: HOME & DAILY LIFE AUTOMATION
+─────────────────────────────────────────────────
+
+1. SMART APPLIANCE LED MONITOR
+   Problem:  Your printer/coffee maker/dryer blinks error LEDs but you're
+             in another room and miss them.
+   Solution: Webcam watches the appliance LEDs. Detects specific blink
+             patterns (error vs normal). Sends push notification to phone.
+   Stack:    OpenCV color detection + blink frequency analysis + Telegram API
+   Why underrated: Nobody thinks of monitoring dumb appliances with a camera.
+
+2. PACKAGE WATCHER (Not generic motion detection)
+   Problem:  Motion-detect security cams trigger on everything — cats, shadows,
+             wind. You only care about package deliveries.
+   Solution: Train a small model to detect ONLY cardboard boxes/mail envelopes
+             on your porch. Alert only when a package appears or disappears.
+   Stack:    YOLOv8-nano + OpenCV + pushover/telegram notifications
+   Why underrated: Very specific trigger > generic motion = way fewer false alarms.
+
+3. FRIDGE/PANTRY INVENTORY TRACKER
+   Problem:  You forget what's in your fridge, buy duplicates, food expires.
+   Solution: Camera inside fridge/pantry recognizes items by packaging.
+             Auto-adds expiring items to a shopping list via API.
+   Stack:    OpenCV + OCR (Tesseract) for expiry dates + Google Keep/Todoist API
+   Why underrated: Solves a problem EVERYONE has but nobody thinks to use CV for.
+
+4. PET ACTIVITY MONITOR
+   Problem:  You're at work wondering what your dog/cat is doing all day.
+   Solution: Camera detects pet, classifies activity (sleeping, playing, eating,
+             at the door). Sends highlights + time-coded clips.
+   Stack:    OpenCV + YOLO (animal detection) + event-triggered recording
+   Why underrated: Pet cams exist but cost $100+. This is free with any webcam.
+
+5. AUTOMATED EVENT CAPTURE (Smart Time-Lapse)
+   Problem:  You want to time-lapse your garden, bird feeder, 3D printer but
+             you get 8 hours of nothing with 30 seconds of action.
+   Solution: Only save frames when a "significant event" happens (bird lands,
+             flower opens, print layer changes). Saves hours of review.
+   Stack:    OpenCV frame differencing + smart threshold + auto-clip saving
+   Why underrated: Everyone records everything. Smart capture saves 99% storage.
+
+
+─────────────────────────────────────────────────
+CATEGORY 2: HEALTH & ERGONOMICS
+─────────────────────────────────────────────────
+
+6. POSTURE CORRECTOR WITH REAL CONSEQUENCES
+   Problem:  You slouch for hours. Existing apps just send a notification
+             you ignore.
+   Solution: Detect ear-to-shoulder angle. If slouching > 5 minutes:
+             - First: gentle notification
+             - Then: DIM THE SCREEN until you fix posture
+             - Log daily posture score
+   Stack:    MediaPipe Pose + screen brightness API (Windows/Mac) + analytics
+   Why underrated: The "punishment" mechanism makes it actually work.
+
+7. SCREEN TIME EYE STRAIN DETECTOR
+   Problem:  You stare at screen too long without blinking, get dry eyes.
+   Solution: Track blink rate (Eye Aspect Ratio). If blink rate drops below
+             healthy threshold, trigger a 20-20-20 rule reminder.
+             (Every 20 min, look at something 20 feet away for 20 seconds)
+   Stack:    MediaPipe FaceMesh + EAR calculation + notification system
+   Why underrated: Eye health is a massive problem nobody's automating.
+
+8. MEDICATION ADHERENCE MONITOR
+   Problem:  Elderly/disabled patients forget to take medication on time.
+   Solution: Camera watches pill organizer. Detects which compartment was
+             opened and when. Alerts caregiver if medication wasn't taken.
+   Stack:    OpenCV contour tracking + scheduled checks + SMS/email alerts
+   Why underrated: Solves a life-critical problem with $0 hardware.
+
+9. BABY SLEEP POSITION MONITOR
+   Problem:  Parents worry about safe sleep position (back sleeping).
+   Solution: Night-vision webcam monitors baby position. Alerts if baby
+             rolls to stomach (SIDS risk).
+   Stack:    OpenCV + IR camera + pose estimation (simplified)
+   Why underrated: Commercial monitors cost $200-400. A $10 webcam can do it.
+
+
+─────────────────────────────────────────────────
+CATEGORY 3: WORK & PRODUCTIVITY
+─────────────────────────────────────────────────
+
+10. MEETING ENGAGEMENT DETECTOR
+    Problem:  In Zoom calls you can't tell if people are actually paying
+              attention or browsing Reddit.
+    Solution: Track head pose + eye gaze + facial expression. Generate an
+              "engagement score" for presentations/lectures.
+    Stack:    MediaPipe FaceMesh + head pose estimation + gaze tracking
+    Why underrated: Massive value for teachers, presenters, managers.
+
+11. FOCUS TIME PROTECTOR
+    Problem:  You get distracted and don't realize how much time you waste.
+    Solution: Camera detects when you look AWAY from screen for >30 seconds.
+              Logs focus vs distraction time. Shows daily focus report.
+    Stack:    MediaPipe FaceMesh (gaze direction) + time tracking + charts
+    Why underrated: Like a fitness tracker, but for your attention span.
+
+12. AUTO-MUTE FOR VIDEO CALLS
+    Problem:  You forget to mute in meetings while eating/coughing/talking
+              to someone in the room.
+    Solution: Detect when you're NOT looking at screen + mouth is moving
+              = auto-mute the mic. Look at screen + start talking = unmute.
+    Stack:    MediaPipe FaceMesh + system audio API (pycaw) + PyAutoGUI
+    Why underrated: Would save millions of embarrassing meeting moments.
+
+13. READING ASSISTANT FOR LOW VISION
+    Problem:  Visually impaired people struggle reading price tags, nutrition
+              labels, medicine bottles.
+    Solution: Point webcam at text → OCR detects & reads it aloud.
+              Optimized for small text on curved surfaces.
+    Stack:    OpenCV preprocessing + Tesseract OCR + pyttsx3 (text-to-speech)
+    Why underrated: Real accessibility tool, not just a demo project.
+
+
+─────────────────────────────────────────────────
+CATEGORY 4: MAKER / HOBBYIST TOOLS
+─────────────────────────────────────────────────
+
+14. PCB SOLDER JOINT INSPECTOR
+    Problem:  After soldering a circuit board, you have to manually check
+              every joint with a magnifying glass.
+    Solution: Camera inspects solder joints. Detects cold joints, bridges,
+              missing solder using color + shape analysis.
+    Stack:    OpenCV morphological operations + color segmentation + USB microscope
+    Why underrated: Every electronics hobbyist needs this. Nobody built it well.
+
+15. 3D PRINT FAILURE DETECTOR
+    Problem:  3D prints fail halfway through a 12-hour print. You waste
+              filament and time.
+    Solution: Webcam monitors print. Detects spaghetti/stringing/layer shifts.
+              Pauses printer via OctoPrint API when failure detected.
+    Stack:    OpenCV frame comparison + anomaly detection + OctoPrint REST API
+    Why underrated: Would save hundreds of $ in wasted filament per year.
+
+16. WORKSHOP SAFETY MONITOR
+    Problem:  Using power tools alone is dangerous. Nobody to call for help
+              if something goes wrong.
+    Solution: Camera detects dangerous situations: hands too close to blade,
+              no safety glasses on, user falls/collapses. Sends emergency alert.
+    Stack:    MediaPipe Pose + object detection + emergency notification
+    Why underrated: Could literally save lives in home workshops.
+
+17. PLANT HEALTH TRACKER
+    Problem:  Your houseplants slowly die because you don't notice color
+              changes or wilting until it's too late.
+    Solution: Daily photo of each plant. CV analyzes leaf color, drooping,
+              brown spots over time. Alerts: "Your monstera needs water."
+    Stack:    OpenCV color histograms + time-series analysis + scheduling
+    Why underrated: Plant parents would pay for this. Nothing good exists.
+
+
+─────────────────────────────────────────────────
+CATEGORY 5: SMALL BUSINESS / FREELANCE GOLD
+─────────────────────────────────────────────────
+
+18. SHELF STOCK-OUT DETECTOR (Small Retail)
+    Problem:  Small shop owners don't know which shelves are empty until
+              they walk the aisle.
+    Solution: Camera aimed at shelves. Detects empty spots. Sends notification:
+              "Shelf 3, position 2 is empty — restock chips."
+    Stack:    OpenCV edge detection + background modeling + notifications
+    Why underrated: Big retailers have this. Small shops don't. Huge market.
+
+19. PARKING SPOT AVAILABILITY
+    Problem:  Small parking lots have no smart system. Drivers circle endlessly.
+    Solution: Overhead camera counts open spots. Displays count on a simple
+              web dashboard or digital sign.
+    Stack:    OpenCV background subtraction + Flask web dashboard
+    Why underrated: Simple to build, real commercial value, sells as a service.
+
+20. CUSTOMER FOOT TRAFFIC COUNTER
+    Problem:  Small businesses don't know their busiest hours.
+    Solution: Camera counts people entering/exiting. Generates hourly/daily
+              reports. Helps optimize staffing.
+    Stack:    YOLOv8 person detection + centroid tracking + CSV/dashboard
+    Why underrated: Retail analytics companies charge $500+/month for this.
+
+21. DOCUMENT SCANNER + AUTO-ORGANIZER
+    Problem:  Small businesses have stacks of receipts, invoices, forms.
+    Solution: Point webcam at document → auto-detect edges → perspective
+              correction → OCR → auto-name and file by content.
+    Stack:    OpenCV contours + perspective transform + Tesseract OCR
+    Why underrated: Replaces expensive scanner + manual filing.
+
+
+================================================================================
+  THE GOLDEN RULE (from Reddit wisdom):
+  "Stop looking for project ideas. Ask yourself: what 5-minute task do I do
+   every single day that a camera could do for me?"
+================================================================================
