@@ -1,73 +1,21 @@
-html
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dark Mode Skeleton</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenCV Gesture HUD</title>
+  <style>
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:#05080a; color:#d7f7ff; font:16px/1.7 system-ui, sans-serif; }
+    main { max-width:36rem; padding:2rem; border:1px solid #1d4a55; }
+    h1 { color:#3af2ff; line-height:1.2; } a { color:#3af2ff; } code { background:#0f1c22; padding:.1rem .4rem; }
+  </style>
 </head>
 <body>
-    <header class="header">
-        <h1>Dark Mode Skeleton</h1>
-    </header>
-    <main class="main">
-        <section class="section">
-            <h2>Hello World</h2>
-            <p>This is a simple modern webpage skeleton using dark mode.</p>
-        </section>
-    </main>
-    <script src="script.js"></script>
+  <main>
+    <h1>OpenCV Gesture HUD</h1>
+    <p>A Python desktop app that reads hand gestures from your webcam and shows a heads-up display. It runs on your own computer, not in the browser.</p>
+    <p>Install with <code>pip install -r requirements.txt</code>, then run <code>python main.py</code>.</p>
+    <p><a href="https://github.com/r0r0r0r/opencv-gesture-hud">View the code</a></p>
+  </main>
 </body>
-
-styles.css
-:root {
-    --primary-color: #3498db;
-    --dark-color: #333;
-    --light-color: #f7f7f7;
-}
-
-body {
-    background-color: var(--dark-color);
-    color: var(--light-color);
-    transition: background-color 0.3s ease-in-out;
-}
-
-.header {
-    background-color: var(--primary-color);
-    color: var(--light-color);
-    padding: 1rem;
-    text-align: center;
-}
-
-.header h1 {
-    margin: 0;
-}
-
-.main {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem;
-}
-
-.section {
-    background-color: var(--light-color);
-    padding: 1rem;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-button {
-    background-color: var(--primary-color);
-    color: var(--light-color);
-    border: none;
-    padding: 0.5rem 1rem;
-    font-size: 1rem;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: var(--dark-color);
-    color: var(--primary-color);
-}
-
-script.js
-// No JavaScript code needed for this simple skeleton.
+</html>
